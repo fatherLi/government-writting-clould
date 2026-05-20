@@ -1,5 +1,5 @@
 server:
-  port: 8081 # 网关统一守住 8080 端口
+  port: 8080 # 网关统一守住 8082 端口
 
 spring:
   application:
