@@ -88,7 +88,7 @@ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         return request -> {
             OAuth2User oAuth2User = delegate.loadUser(request);
             
-            // 认证中心返回的唯一标识，在 application.yml 中配置了 user-name-attribute: username
+            // 认证中心返回的唯一标识，在 中配置了 user-name-attribute: username
             String username = oAuth2User.getAttribute("username"); 
             if (username == null) {
                 username = oAuth2User.getAttribute("sub"); // 备用 OIDC 规范的 sub
