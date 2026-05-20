@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 8081
   tomcat:
     threads:
       max: 200 # 保证200并发
@@ -17,6 +17,10 @@ spring:
     url: jdbc:postgresql://localhost:5432/postgres
     username: postgres
     password: root
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848 # 关键：你用 Docker 启动的 Nacos 地址
 
   # Redis配置
   redis:
