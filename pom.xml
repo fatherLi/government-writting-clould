@@ -11,6 +11,9 @@
         <module>gov-document-service</module>
         <module>gov-common</module>
         <module>gov-gateway</module>
+        <module>gov-api</module>
+        <module>gov-system-service</module>
+        <module>gov-ai-file-service</module>
     </modules>
 
     <packaging>pom</packaging>
