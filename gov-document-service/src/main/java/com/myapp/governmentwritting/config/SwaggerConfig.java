@@ -1,6 +1,6 @@
 package com.myapp.governmentwritting.config;
 
-
+import com.github.xiaoymin.knife4j.spring.annotations.EnableKnife4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import springfox.documentation.builders.ApiInfoBuilder;
@@ -12,31 +12,33 @@ import springfox.documentation.spi.DocumentationType;
 import springfox.documentation.spring.web.plugins.Docket;
 
 /**
- * @description: Swagger配置类
- * @author: Leung Chiu Wai
- * @date: 2025-09-12 19:05:39
- * @version: 1.0
+ * @description: 升级版石景山政务公文接口文档配置（完美兼容微服务网关体系）
+ * @author: 李昊
+ * @date: 2026-05-20
+ * @version: 2.0
  */
 @Configuration
+@EnableKnife4j // 关键：只需保留这一个核心增强注解即可，它会自动激活底层的 Swagger 组件
 public class SwaggerConfig {
 
     @Bean
     public Docket createRestApi() {
-        return new Docket(DocumentationType.OAS_30) // 使用 Swagger 3.0 标准
+        // 关键调整：使用基准的 DocumentationType.SWAGGER_2 规范
+        return new Docket(DocumentationType.SWAGGER_2)
                 .apiInfo(apiInfo())
                 .select()
-                // 扫描控制器所在的包，替换成你实际的 controller 包名
-                .apis(RequestHandlerSelectors.basePackage("com.ubdi.governmentwritting.controller"))
+                // 精确扫描你搬家后真实的 controls 物理包路径
+                .apis(RequestHandlerSelectors.basePackage("com.myapp.governmentwritting.controller"))
                 .paths(PathSelectors.any())
                 .build();
     }
 
     private ApiInfo apiInfo() {
         return new ApiInfoBuilder()
-                .title("石景山政务公文系统 - 接口文档")
-                .description("后端接口定义与调试说明")
+                .title("石景山政务公文系统 - 微服务接口文档")
+                .description("依托 Spring Cloud Alibaba 构建的后端分布式服务接口定义")
                 .contact(new Contact("Li Hao", "", ""))
-                .version("1.0")
+                .version("2.0")
                 .build();
     }
 }

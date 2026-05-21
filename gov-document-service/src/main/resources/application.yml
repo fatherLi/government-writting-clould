@@ -11,6 +11,8 @@ spring:
     name: gov-document-service
   profiles:
     active: dev
+
+
   # 数据库配置
   datasource:
     driver-class-name: org.postgresql.Driver
@@ -26,7 +28,7 @@ spring:
   redis:
     host: 127.0.0.1
     port: 6379
-    password:
+#    password:
     database: 0
     lettuce:
       pool:
@@ -52,9 +54,6 @@ spring:
             token-uri: http://sso.example.com/oauth2/token
             user-info-uri: http://sso.example.com/oauth2/userinfo
             user-name-attribute: username
-  mvc:
-    pathmatch:
-      matching-strategy: ant_path_matcher
 
   # MyBatis Plus
 

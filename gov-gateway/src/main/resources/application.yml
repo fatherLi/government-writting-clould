@@ -3,7 +3,11 @@ server:
 
 spring:
   application:
-    name: gov-gateway # 网关注册名
+    name: gov-gateway
+  # 同样加上策略支持
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
   cloud:
     nacos:
       discovery:
