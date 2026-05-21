@@ -3,9 +3,9 @@ package myapp.governmentwritting.service.impl;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import myapp.governmentwritting.common.Result;
-import myapp.governmentwritting.governmentwritting.entity.AiChatLog;
-import myapp.governmentwritting.governmentwritting.mapper.AiChatLogMapper;
-import myapp.governmentwritting.governmentwritting.service.AiService;
+
+import myapp.governmentwritting.mapper.AiChatLogMapper;
+import myapp.governmentwritting.service.AiService;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -16,6 +16,7 @@ import org.springframework.util.DigestUtils;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
+import myapp.governmentwritting.entity.AiChatLog;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;

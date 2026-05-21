@@ -4,7 +4,6 @@ server:
 spring:
   application:
     name: gov-gateway
-  # 同样加上策略支持
   mvc:
     pathmatch:
       matching-strategy: ant_path_matcher
@@ -14,7 +13,20 @@ spring:
         server-addr: 127.0.0.1:8848 # 你的 Docker Nacos 地址
     gateway:
       routes:
+        # 1. 公文核心服务路由
         - id: document_service_route
           uri: lb://gov-document-service # 动态路由到业务模块
           predicates:
-            - Path=/api/** # 拦截所有 /api/ 请求
+            - Path=/api/document/**, /api/template/** # 拦截公文和模板请求
+
+        # 2. AI与文件服务路由（新拆出来的）
+        - id: ai_file_service_route
+          uri: lb://gov-ai-file-service
+          predicates:
+            - Path=/api/ai/**, /api/file/** # 拦截AI问答和文件转换请求
+
+        # 3. 系统与用户服务路由（新拆出来的）
+        - id: system_service_route
+          uri: lb://gov-system-service
+          predicates:
+            - Path=/api/system/**, /login**

@@ -1,5 +1,5 @@
 server:
-  port: 8081
+  port: 8081 # 公文服务独占 8081
   tomcat:
     threads:
       max: 200 # 保证200并发
@@ -12,23 +12,22 @@ spring:
   profiles:
     active: dev
 
-
-  # 数据库配置
+  # 专属数据源：公文表、模板表
   datasource:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5432/postgres
     username: postgres
     password: root
+
   cloud:
     nacos:
       discovery:
         server-addr: 127.0.0.1:8848 # 关键：你用 Docker 启动的 Nacos 地址
 
-  # Redis配置
+  # Redis配置（用于布隆过滤器、最近打开公文等缓存）
   redis:
     host: 127.0.0.1
     port: 6379
-#    password:
     database: 0
     lettuce:
       pool:
@@ -37,50 +36,17 @@ spring:
         max-idle: 10
         min-idle: 0
 
-  # SSO Oauth2 配置 (认证中心给出的配置放这里)
-  security:
-    oauth2:
-      client:
-        registration:
-          sso-client:
-            client-id: your-client-id
-            client-secret: your-client-secret
-            authorization-grant-type: authorization_code
-            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
-            scope: openid, profile
-        provider:
-          sso-client:
-            authorization-uri: http://sso.example.com/oauth2/authorize
-            token-uri: http://sso.example.com/oauth2/token
-            user-info-uri: http://sso.example.com/oauth2/userinfo
-            user-name-attribute: username
-
-  # MyBatis Plus
+  # Kafka 配置（新增：用于发送公文浏览日志）
+  kafka:
+    bootstrap-servers: 127.0.0.1:9092
+    producer:
+      retries: 3
+      acks: 1
 
 mybatis-plus:
   mapper-locations: classpath*:/mapper/**/*.xml
   global-config:
     db-config:
       id-type: auto
-      logic-delete-field: deleted
-      logic-delete-value: 1
-      logic-not-delete-value: 0
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
-
-
-jodconverter:
-  local:
-    enabled: true
-    office-home: C:/Program Files/LibreOffice
-    max-tasks-per-process: 10
-    port-numbers: 2002,2003，2003,2004
-
-# API Keys
-fastgpt:
-  url:
-  key:
-
-volcengine:
-  url:
-  key:

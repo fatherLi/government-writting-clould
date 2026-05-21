@@ -1,6 +1,7 @@
 package myapp.governmentwritting.mapper;
 
-import myapp.governmentwritting.governmentwritting.entity.AiChatLog;
+
+import myapp.governmentwritting.entity.AiChatLog;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;

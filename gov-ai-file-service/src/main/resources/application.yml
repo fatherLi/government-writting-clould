@@ -1,0 +1,42 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: gov-ai-file-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    database: 0
+    lettuce:
+      pool:
+        max-active: 200
+        max-idle: 10
+        min-idle: 0
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: root
+
+# 原先的大模型 API key 和 LibreOffice 配置保持不变...
+jodconverter:
+  local:
+    enabled: true
+    office-home: C:/Program Files/LibreOffice
+    max-tasks-per-process: 10
+    port-numbers: 2002,2003,2004
+
+fastgpt:
+  url: your-url
+  key: your-key
+
+volcengine:
+  url: your-url
+  key: your-key
