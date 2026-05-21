@@ -3,7 +3,7 @@ package myapp.governmentwritting.controller;
 import com.alibaba.fastjson2.JSONObject;
 import myapp.governmentwritting.common.Result;
 import myapp.governmentwritting.common.SecurityUtils;
-import myapp.governmentwritting.service.AiService;
+import myapp.governmentwritting.governmentwritting.service.AiService;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Flux;

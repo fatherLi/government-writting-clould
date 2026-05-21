@@ -2,8 +2,8 @@ package myapp.governmentwritting.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import myapp.governmentwritting.entity.Document;
-import myapp.governmentwritting.entity.DocumentAccessLog;
-import myapp.governmentwritting.mapper.DocumentAccessLogMapper;
+import myapp.governmentwritting.governmentwritting.entity.DocumentAccessLog;
+import myapp.governmentwritting.governmentwritting.mapper.DocumentAccessLogMapper;
 import myapp.governmentwritting.mapper.DocumentMapper;
 import myapp.governmentwritting.service.DocumentService;
 import org.redisson.api.RedissonClient;

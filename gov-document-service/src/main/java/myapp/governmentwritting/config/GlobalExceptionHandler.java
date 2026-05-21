@@ -1,7 +1,7 @@
 package myapp.governmentwritting.config;
 
-import myapp.governmentwritting.common.Result;
 import lombok.extern.slf4j.Slf4j;
+import myapp.governmentwritting.common.Result;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 

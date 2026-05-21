@@ -1,9 +1,9 @@
 package myapp.governmentwritting.config;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import lombok.extern.slf4j.Slf4j;
 import myapp.governmentwritting.entity.Document;
 import myapp.governmentwritting.mapper.DocumentMapper;
-import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RBloomFilter;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;

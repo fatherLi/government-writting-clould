@@ -1,7 +1,7 @@
 package myapp.governmentwritting.controller;
 
 import myapp.governmentwritting.common.Result;
-import myapp.governmentwritting.service.FileConvertService;
+import myapp.governmentwritting.governmentwritting.service.FileConvertService;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletResponse;

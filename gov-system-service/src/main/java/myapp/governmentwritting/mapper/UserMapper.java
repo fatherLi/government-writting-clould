@@ -1,7 +1,7 @@
 package myapp.governmentwritting.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import myapp.governmentwritting.entity.User;
+import myapp.governmentwritting.governmentwritting.entity.User;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
